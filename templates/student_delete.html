@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load crispy_forms_tags %}
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Title</title>
+</head>
+<body>
+<body>
+
+<div class="d-flex justify-content-center align-items-center ">
+  <div class="card" style="width: 22rem;">
+
+    <div class="card-body text-center">
+      <h5 class="card-title">
+        Are you sure you want to delete this student?
+      </h5>
+
+      <p><strong>{{ student.name }}</strong></p>
+
+      <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger me-2">Delete</button>
+        <a href="{% url 'student_view' %}" >
+        <button class="btn btn-primary"> Cancel</button>
+        </a>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

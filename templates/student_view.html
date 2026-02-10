@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load crispy_forms_tags %}
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Title</title>
+</head>
+<body>
+
+<table class="table table-info table-bordered mt-5">
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>DOJ</th>
+        <th>View</th>
+        <th>Update</th>
+        <th>Delete</th>
+
+
+
+    </tr>
+    {% for i in data %}
+    <tr>
+        <td>{{i.name}}</td>
+        <td>{{i.age}}</td>
+         <td>{{i.email}}</td>
+         <td>{{i.course}}</td>
+        <td>{{i.joined_date}}</td>
+        <td><a href="{% url 'student_page' i.id %}"><button class="btn btn-success">View</button></a></td>
+        <td><a href="{% url 'updates' i.id %}"><button class="btn btn-warning">Update</button></a></td>
+          <td><a href="{% url 'deletes' i.id %}"><button class="btn btn-danger">Delete</button></a></td>
+
+
+    </tr>
+    {% endfor %}
+</table>
+<a href="{% url 'index' %}"><button>Go Back</button></a>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
